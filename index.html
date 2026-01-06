@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Color Trading Demo</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  max-width:400px;
+  margin:50px auto;
+  background:#020617;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+h2{
+  margin-bottom:10px;
+}
+
+#timer{
+  font-size:40px;
+  margin:15px 0;
+}
+
+.balance{
+  margin:10px 0;
+  font-size:18px;
+}
+
+.colors button{
+  width:100px;
+  padding:15px;
+  margin:8px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  color:white;
+  cursor:pointer;
+}
+
+.red{background:#dc2626;}
+.green{background:#16a34a;}
+.violet{background:#7c3aed;}
+
+#result{
+  margin-top:15px;
+  font-size:18px;
+  min-height:24px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎮 Color Trading (Demo)</h2>
+
+  <div id="timer">30</div>
+
+  <div class="colors">
+    <button class="red" onclick="bet('red')">RED</button>
+    <button class="green" onclick="bet('green')">GREEN</button>
+    <button class="violet" onclick="bet('violet')">VIOLET</button>
+  </div>
+
+  <div class="balance">
+    Balance: <span id="balance">1000</span> coins
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+let balance = 1000;
+let selectedColor = "";
+let time = 30;
+
+function bet(color){
+  selectedColor = color;
+  document.getElementById("result").innerText =
+    "Selected: " + color.toUpperCase();
+}
+
+setInterval(()=>{
+  time--;
+  document.getElementById("timer").innerText = time;
+
+  if(time === 0){
+    showResult();
+    time = 30;
+  }
+},1000);
+
+function showResult(){
+  let colors = ["red","green","violet"];
+  let winColor = colors[Math.floor(Math.random()*3)];
+
+  if(selectedColor === winColor){
+    balance += 100;
+    document.getElementById("result").innerText =
+      "✅ WIN! Color: " + winColor.toUpperCase();
+  }else{
+    balance -= 100;
+    document.getElementById("result").innerText =
+      "❌ LOSE! Color: " + winColor.toUpperCase();
+  }
+
+  document.getElementById("balance").innerText = balance;
+  selectedColor = "";
+}
+</script>
+
+</body>
+</html>
